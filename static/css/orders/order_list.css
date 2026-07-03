@@ -1,0 +1,179 @@
+/* --- Master Layout Dash Wrapper --- */
+.orders-dashboard-container {
+    max-width: 1280px;
+    margin: 40px auto;
+    padding: 0 24px;
+    font-family: var(--font-stack, 'Inter', sans-serif);
+    box-sizing: border-box;
+}
+
+.orders-dashboard-header {
+    margin-bottom: 28px;
+}
+
+.orders-main-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-dark, #1f2937);
+    margin: 0 0 6px 0;
+}
+
+.orders-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+/* --- Premium Data Matrix Architecture --- */
+.orders-table-wrapper {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.orders-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.orders-data-table th {
+    background-color: #f8fafc;
+    color: #4b5563;
+    font-weight: 600;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+}
+
+.orders-data-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    color: var(--text-dark, #1f2937);
+    vertical-align: middle;
+}
+
+.orders-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-data-table tbody tr:hover td {
+    background-color: #f9fafb;
+}
+
+/* --- Parameter Typography Styling --- */
+.order-id-cell {
+    font-weight: 700;
+    color: var(--text-dark, #1f2937);
+}
+
+.order-hash {
+    color: #9ca3af;
+    font-weight: 500;
+    margin-right: 1px;
+}
+
+.order-date-cell {
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.order-total-cell {
+    font-weight: 700;
+    color: var(--text-dark, #1f2937);
+}
+
+/* --- Premium Automation Metric Status Badges --- */
+.status-badge, .payment-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Success / Fulfilled states */
+.status-badge.status-completed, 
+.status-badge.status-shipped,
+.payment-badge.status-paid {
+    background-color: #ecfdf5;
+    color: #065f46;
+}
+
+/* Warning / Pending processing states */
+.status-badge.status-pending, 
+.status-badge.status-processing,
+.payment-badge.status-pending {
+    background-color: #fffbeb;
+    color: #92400e;
+}
+
+/* Cancelled / Alert states */
+.status-badge.status-cancelled, 
+.payment-badge.status-failed,
+.payment-badge.status-refunded {
+    background-color: #fef2f2;
+    color: var(--badge-red, #ef4444);
+}
+
+/* --- Action Directives UI Mechanics --- */
+.view-order-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-blue, #2563eb);
+    text-decoration: none;
+    padding: 6px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.view-order-action-btn:hover {
+    color: var(--primary-blue-hover, #1d4ed8);
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
+.view-order-action-btn svg {
+    transition: transform 0.15s ease;
+}
+
+.view-order-action-btn:hover svg {
+    transform: translateX(2px);
+}
+
+/* --- Empty Search/State fallbacks --- */
+.orders-empty-state {
+    text-align: center !important;
+    padding: 64px 20px !important;
+    color: #6b7280;
+}
+
+.empty-icon-box {
+    color: #cbd5e1;
+    margin-bottom: 16px;
+}
+
+.orders-empty-state h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark, #1f2937);
+}
+
+.orders-empty-state p {
+    margin: 0;
+    font-size: 14px;
+}

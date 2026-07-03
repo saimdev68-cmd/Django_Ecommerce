@@ -1,0 +1,267 @@
+/* --- Fluid Checkout Layout & Step Wizard Styles --- */
+
+.checkout-page-wrapper {
+    font-family: var(--font-stack, 'Inter', sans-serif);
+    padding: 40px 0 80px 0;
+    color: var(--text-dark);
+}
+
+/* Header & Top Progression Wizard Row */
+.checkout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+}
+
+/* Premium Icon-Based Stepper Wizard */
+.checkout-steps-wizard {
+    display: flex;
+    align-items: center;
+    margin-left: 50px;
+    gap: 50px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-icon-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.step-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+/* Wizard Active Tracking States */
+.step-item.active .step-icon-circle {
+    border-color: var(--primary-blue);
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+.step-item.active .step-label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Wizard Completed Tracking States */
+.step-item.completed .step-icon-circle {
+    border-color: var(--bg-dark-navy);
+    background-color: var(--bg-dark-navy);
+    color: #ffffff;
+}
+.step-item.completed .step-label {
+    color: var(--bg-dark-navy);
+    font-weight: 600;
+}
+
+.step-connector {
+    width: 60px;
+    height: 2px;
+    background-color: #e2e8f0;
+    margin: 0 12px;
+}
+.step-connector.completed {
+    background-color: var(--bg-dark-navy);
+}
+
+/* --- Split Layout Grid Architecture --- */
+.checkout-layout-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+}
+
+/* FORCES FORM AREA TO FILL 100% OF AVAILABLE LEFT SPACE */
+.checkout-main-form-area {
+    flex: 1;
+    width: 100%;
+    min-width: 0; /* Critical flexbox safety fix */
+}
+
+.checkout-premium-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+/* Section Cards Styling */
+.form-section-card {
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 32px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+}
+
+.section-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bg-dark-navy);
+    padding: 0 8px;
+    margin-bottom: 24px;
+}
+
+/* Fluid Form Grid Parameters */
+.form-grid {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+}
+
+.form-grid.fields-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.form-grid.fields-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-group.full-width {
+    margin-bottom: 4px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+/* Form Fields Custom Resets */
+.input-wrapper input,
+.input-wrapper textarea,
+.input-wrapper select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: var(--font-stack, sans-serif);
+    color: var(--text-dark);
+    background-color: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-wrapper input:focus,
+.input-wrapper textarea:focus,
+.input-wrapper select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.input-wrapper textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* CTA Submit Rows Alignment */
+.form-actions-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.submit-delivery-btn {
+    border: none;
+    cursor: pointer;
+}
+
+/* Right Sidebar Sizing */
+.checkout-summary-sidebar {
+    width: 340px;
+    position: sticky;
+    top: 24px;
+    flex-shrink: 0;
+}
+
+.summary-sticky-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.summary-card-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+}
+
+.summary-info-message p {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- Responsive Media Viewport Adaptability Breaks --- */
+@media (max-width: 1150px) {
+    .checkout-layout-grid {
+        flex-direction: column;
+    }
+    .checkout-summary-sidebar {
+        width: 100%;
+        position: static;
+    }
+}
+
+@media (max-width: 850px) {
+    .checkout-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .form-grid.fields-3, 
+    .form-grid.fields-4 {
+        grid-template-columns: 1fr; /* Stack fields cleanly vertically on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .step-label {
+        display: none; /* Strip text labels on phones to protect visual space */
+    }
+    .step-connector {
+        flex: 1;
+        width: auto;
+        margin: 0 6px;
+    }
+    .form-section-card {
+        padding: 24px 16px;
+    }
+}

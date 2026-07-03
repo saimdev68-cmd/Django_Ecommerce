@@ -1,0 +1,362 @@
+/* --- Modern SaaS Featured Products Layout Matrix --- */
+.featured-section {
+    padding: 60px 0;
+    background-color: #ffffff;
+    font-family: var(--font-stack, sans-serif);
+}
+
+.featured-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.view-all-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--badge-red); /* Matches the screenshot accents precisely */
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.view-all-link:hover {
+    transform: translateX(4px);
+}
+
+/* Switches display grid from 4 to 3 items per row for expanded card footprint */
+.product-grid-three-col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 28px; /* Generous gap for premium card separation */
+    width: 100%;
+}
+
+/* Main card framework retained from previous layout */
+.product-card {
+    height: 350px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color); /* */
+    border-radius: 12px; /* */
+    padding: 16px; /* */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-sizing: border-box; /* */
+    transition: box-shadow 0.25s ease, border-color 0.25s ease; /* */
+}
+
+.product-card:hover {
+    border-color: transparent; /* */
+    box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.03); /* */
+}
+
+/* Image Container Wrapper that anchors the absolute positioned elements */
+.card-image-container-block {
+    position: relative;
+    width: 100%;
+    height: 220px; /* Bumps up height to give the cover aspect ratio plenty of room */
+    overflow: hidden;
+    margin-bottom: 12px;
+    border-radius: 8px; /* Rounds the image container edges beautifully */
+    padding: 16px; /* Completely strips out padding to fix horizontal/vertical white gap leakage */
+    background-color: #f8fafc;
+    box-sizing: border-box;
+}
+
+.wishlist-toggle-btn {
+    background: transparent; /* Makes the white circle transparent */
+    border: none;
+    color:#9ca3af; /* Sets heart outline to white so it contrasts against dark backgrounds */
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Adds a drop shadow to the heart stroke so it stays visible even on white/light product photos */
+    filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.4)); 
+    transition: color 0.2s, transform 0.2s ease;
+}
+
+.wishlist-toggle-btn:hover {
+    transform: scale(1.15);
+    color: var(--badge-red); /* Turns vibrant red on hover */
+}
+
+.wishlist-toggle-btn.active {
+    color: var(--badge-red); /* Stays red if active */
+}
+
+/* Position adjustment for cleaner overlay spacing */
+.discount-badge-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--badge-red); /* */
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+.wishlist-action-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+}
+
+/* Edge-to-Edge Image Link Wrapper */
+.card-image-link-full {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Maximum Image Footprint Setup */
+.product-thumbnail-max {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Forces the image to take up 100% of the box, leaving zero white space */
+    transform: scale(1); /* Reset standard scale since cover fills the box perfectly now */
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-thumbnail-max {
+    transform: scale(1.06); /* Clean micro-zoom on hover without leaking outside bounds */
+}
+
+/* Content Details Typography rules */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* */
+}
+
+.product-brand {
+    font-size: 12px; /* */
+    font-weight: 500; /* */
+    color: #9ca3af; /* */
+    text-transform: uppercase; /* */
+    letter-spacing: 0.5px; /* */
+}
+
+.product-title-name {
+    font-size: 15px; /* */
+    font-weight: 600; /* */
+    line-height: 1.4; /* */
+    margin: 0; /* */
+}
+
+.product-title-name a {
+    color: var(--text-dark); /* */
+    text-decoration: none; /* */
+    display: -webkit-box; /* */
+    -webkit-line-clamp: 1; /* Locked to exactly 1 clear line to keep product cards uniform */
+    -webkit-box-orient: vertical; /* */
+    overflow: hidden; /* */
+}
+
+.product-title-name a:hover {
+    color: var(--primary-blue);
+}
+
+.product-rating {
+    display: flex;
+    align-items: center; /* Ensures (20 sold) goes to the far right */
+    width: 100%;
+    gap: 30px;
+}
+/* Keeps the star and the rating point number next to each other */
+.rating-left-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Update this block in product.css */
+.star {
+    display: flex;
+    align-items: center; /* This perfectly centers the star and the 4.7 vertically */
+    gap: 6px;
+}
+
+.stars-gold { 
+    color: #f59e0b;
+    font-size: 24px; /* Increases the star size 2x */
+    line-height: 1;
+    display: inline-block;
+    margin-top: -2px; /* Micro-adjustment to balance the larger star vertically */
+}
+
+.sold-unit-count {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.price-block-row {
+    display: flex; /* */
+    align-items: center; /* */
+    gap: 8px; /* */
+    margin: 4px 0 8px 0; /* */
+}
+
+.current-price {
+    font-size: 18px; /* */
+    font-weight: 700; /* */
+    color: var(--text-dark); /* */
+}
+
+.old-price {
+    font-size: 14px; /* */
+    color: #9ca3af; /* */
+    text-decoration: line-through; /* */
+}
+
+.add-to-cart-btn {
+    width: 100%; /* */
+    background-color: var(--primary-blue); /* */
+    color: #ffffff; /* */
+    border: none; /* */
+    border-radius: 6px; /* */
+    padding: 10px 16px; /* */
+    font-size: 14px; /* */
+    font-weight: 600; /* */
+    font-family: var(--font-stack, sans-serif); /* */
+    cursor: pointer; /* */
+    display: flex; /* */
+    align-items: center; /* */
+    justify-content: center; /* */
+    gap: 8px; /* */
+    transition: background-color 0.2s ease; /* */
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--primary-blue-hover); /* */
+}
+
+/* --- Responsive Layout Breakpoints --- */
+@media (max-width: 992px) {
+    .product-grid-three-col {
+        grid-template-columns: repeat(2, 1fr); /* Shifts smoothly to 2 columns on tablets */
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid-three-col {
+        gap: 14px;
+    }
+    .card-image-container-block { height: 150px; }
+    .current-price { font-size: 16px; }
+}
+
+/* --- Fallback Add to Wishlist Button Styling --- */
+.add-to-wishlist-btn-fallback {
+    width: 100%;
+    background-color: #f3f4f6; /* Subtle grey background */
+    color: #1f2937;            /* Matches your primary text color */
+    border: 1px solid #e5e7eb;  /* Light clean border line */
+    border-radius: 6px;        /* Matches the border-radius of your cart button */
+    padding: 10px 16px;        /* Reuses exact same spacing as your cart button */
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-stack, sans-serif);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-to-wishlist-btn-fallback:hover {
+    background-color: #e5e7eb; /* Slightly darker gray on hover */
+    border-color: #d1d5db;
+}
+
+/* Slider Wrapper Shell */
+.product-slider-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Horizontal Slider Track */
+.product-slider-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 12px 4px;
+    width: 100%;
+    scrollbar-width: none; /* Firefox */
+}
+
+.product-slider-track::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Base Card settings within the horizontal slider */
+.slider-card-item {
+    flex: 0 0 calc(33.333% - 16px); /* 3 cards per row view */
+    scroll-snap-align: start;
+}
+
+/* --- Netflix Style Floating Hover Arrow Buttons --- */
+.slider-arrow-btn {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 45px;
+    background: rgba(0, 0, 0, 0.08); /* Minimal subtle backdrop */
+    color: #1f2937;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0; /* Hidden by default */
+    transition: all 0.25s ease;
+}
+
+/* Show arrows instantly when the user hovers over the slider container section */
+.product-slider-container:hover .slider-arrow-btn {
+    opacity: 1;
+}
+
+.slider-arrow-btn:hover {
+    background: rgba(0, 0, 0, 0.25); /* Darkens on hover like streaming platforms */
+    color: #ffffff;
+}
+
+.prev-btn { left: -20px; border-radius: 4px 0 0 4px; }
+.next-btn { right: -20px; border-radius: 0 4px 4px 0; }
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .slider-card-item { flex: 0 0 calc(50% - 12px); }
+    .slider-arrow-btn { display: none !important; } /* Hide track arrows on touch screens */
+}
+
+@media (max-width: 600px) {
+    .product-slider-track {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        overflow-x: visible;
+    }
+    .slider-card-item { width: 100%; }
+}

@@ -1,0 +1,92 @@
+/* --- Shop By Category Styles --- */
+.category-display-section {
+    padding: 30px 0 50px 0;
+    background-color: #ffffff;
+    font-family: var(--font-stack, sans-serif); /* */
+}
+
+.category-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.category-grid-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+/* Custom platform native scroll tracker rules */
+.category-grid-row::-webkit-scrollbar {
+    height: 4px;
+}
+.category-grid-row::-webkit-scrollbar-thumb {
+    background-color: var(--border-color); /* */
+    border-radius: 4px;
+}
+
+/* Reconfigured White Border Box Container */
+.category-card-item {
+    flex: 1;
+    min-width: 140px; 
+    max-width: 220px;
+    height: 125px; /* Taller box height to accommodate image + text vertically */
+    background-color: #ffffff;
+    border: 1px solid var(--border-color); /* */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box; /* */
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+}
+
+.category-card-item:hover {
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Vertical Stacking Engine Flex Box */
+.category-content-holder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    gap: 8px;
+}
+
+/* Icon Resizing Controls */
+.category-icon-img {
+    max-width: 100%;
+    height: 65px; /* Restricts the icon height so it leaves enough space for text */
+    object-fit: contain; /* Keeps vectors from stretching out of proportion */
+    transition: transform 0.2s ease;
+    transform: scale(1.25);
+}
+
+.category-card-item:hover {
+    transform: scale(1.05);
+}
+
+/* Text Element Label Layout Details */
+.category-label-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark); /* */
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Safely handles extra-long names gracefully */
+}

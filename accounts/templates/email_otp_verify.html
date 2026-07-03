@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %} Profile | Detail{% endblock  %}
+
+{% block content %}
+<h2>Email Update</h2>
+<form action="" method="post" >
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Verify</button>
+</form>
+<form action="{% url "accounts:email_resend_otp" %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Resend</button>
+</form>
+<a href="{% url "accounts:profile_detail" %}">Cancel</a>
+{% endblock  %}

@@ -1,0 +1,51 @@
+/* --- Authentication Action Links --- */
+.auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Clean spacing between Login and Register */
+    font-family: var(--font-stack);
+}
+
+/* Subtle, premium text link for Login */
+.auth-link-login {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-link-login:hover {
+    color: var(--primary-blue);
+}
+
+/* Eye-catching solid primary button for Register */
+.auth-btn-register {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--primary-blue);
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.auth-btn-register:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+.auth-btn-register:active {
+    transform: scale(0.98); /* Tactile feedback on click */
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+    .auth-actions {
+        gap: 12px;
+    }
+    .auth-link-login, .auth-btn-register {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+}

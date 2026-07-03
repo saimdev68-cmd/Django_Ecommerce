@@ -1,0 +1,273 @@
+/* --- Premium Product Detail Page (PDP) Layout Specifications --- */
+
+.pdp-breadcrumb {
+    padding: 20px 0;
+}
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    font-family: var(--font-stack, sans-serif);
+}
+
+.breadcrumb-list a {
+    color: #6b7280;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb-list .separator {
+    margin: 0 10px;
+    color: #cbd5e1;
+}
+
+.breadcrumb-list .active {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* --- Master Core Multi Column Grid Alignment --- */
+.pdp-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: flex-start;
+    padding-bottom: 80px;
+}
+
+/* LEFT PANEL: Media System Configurations */
+.pdp-media-gallery-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 24px;
+}
+
+.pdp-hero-view-frame {
+    width: 100%;
+    height: 520px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.pdp-hero-view-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+/* Horizontal Preview Bar */
+.pdp-thumbnails-carousel-deck {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.thumb-preview-card {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.thumb-preview-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.thumb-preview-card:hover {
+    border-color: #cbd5e1;
+}
+
+.thumb-preview-card.active {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* RIGHT PANEL: Product Details Metadata Content */
+.pdp-commercial-details-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.pdp-brand-badge-tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+.pdp-product-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 12px 0;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+/* Inventory Stocks Tags and indicators */
+.pdp-inventory-status-bar {
+    margin-bottom: 24px;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.status-indicator.in-stock {
+    background-color: #f0fdf4;
+    color: #16a34a;
+}
+
+.status-indicator.out-of-stock {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #16a34a;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Pricing Presentation Grid System layout rows */
+.pdp-pricing-ledger-tier {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+.pdp-live-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.pdp-strike-price {
+    font-size: 16px;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+.pdp-short-abstract-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin-bottom: 32px;
+}
+
+.pdp-sub-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* SPECIFICATION FEATURES DATA GRID (Structured Mobile Table look parameters) */
+.pdp-specifications-section {
+    margin-bottom: 36px;
+}
+
+.spec-matrix-table {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-color);
+}
+
+.spec-matrix-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.spec-matrix-row:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.spec-property-key {
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.spec-property-value {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* LONG DETAIL EXTENDED PARAGRAPH BULLETS GENERATOR TIER ROW */
+.pdp-bulleted-paragraphs-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pdp-bulleted-paragraphs-list li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+    position: relative;
+    list-style-type: disc; /* Enforces clean classic bullet points */
+    padding-left: 4px;
+}
+
+.pdp-bulleted-paragraphs-list li::marker {
+    color: var(--primary-blue); /* Uses your custom primary accent for the bullets */
+    font-size: 1.1em;
+}
+
+/* --- Responsive Media Viewport Breaks --- */
+@media (max-width: 950px) {
+    .pdp-main-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .pdp-media-gallery-column {
+        position: static;
+    }
+    .pdp-hero-view-frame {
+        height: 400px;
+    }
+}

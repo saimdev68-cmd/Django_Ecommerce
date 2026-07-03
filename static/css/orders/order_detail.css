@@ -1,0 +1,233 @@
+/* --- Master Layout Structure Wrapper --- */
+.order-detail-container {
+    max-width: 1280px;
+    margin: 16px auto 60px auto;
+    padding: 0 24px;
+    font-family: var(--font-stack, 'Inter', sans-serif);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* --- 1. Overview Header Banner --- */
+.order-detail-header-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.header-status-pill-badges {
+    display: flex;
+    gap: 12px;
+}
+
+/* Status Pill Core Variables mapped */
+.status-badge, .payment-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.status-completed, .status-badge.status-shipped, .payment-badge.status-paid {
+    background-color: #ecfdf5;
+    color: #065f46;
+}
+
+.status-badge.status-pending, .status-badge.status-processing, .payment-badge.status-pending {
+    background-color: #fffbeb;
+    color: #92400e;
+}
+
+.status-badge.status-cancelled, .payment-badge.status-failed, .payment-badge.status-refunded {
+    background-color: #fef2f2;
+    color: var(--badge-red, #ef4444);
+}
+
+/* --- 2. 2-Column Split Details Grid --- */
+.order-meta-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.meta-card-block {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.meta-card-content p {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: var(--text-dark, #1f2937);
+    line-height: 1.5;
+}
+
+.meta-card-content .recipient-name-highlight {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark, #1f2937);
+    margin-bottom: 8px;
+}
+
+/* --- 3. Itemized Line Rows Container --- */
+.items-list-feed-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-line-row-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 16px 24px;
+    gap: 20px;
+}
+
+.item-thumbnail-wrapper-box {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.item-thumbnail-wrapper-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.item-info-central-axis {
+    flex: 1;
+}
+
+.item-row-title-header {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.item-row-title-header a {
+    color: var(--text-dark, #1f2937);
+    text-decoration: none;
+}
+
+.item-row-title-header a:hover {
+    color: var(--primary-blue, #2563eb);
+}
+
+.item-unit-pricing-tag {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.item-unit-pricing-tag span {
+    font-weight: 500;
+    color: var(--text-dark, #1f2937);
+}
+
+.item-qty-distribution-cell {
+    width: 100px;
+    text-align: center;
+}
+
+.qty-display-badge {
+    margin: 0;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.qty-display-badge span {
+    font-weight: 600;
+    color: var(--text-dark, #1f2937);
+}
+
+.item-line-subtotal-cell {
+    width: 120px;
+    text-align: right;
+}
+
+.line-calculated-subtotal {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark, #1f2937);
+}
+
+/* --- 4. Summary Ledger Breakdown Box --- */
+.order-financials-ledger-section {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ledger-summary-pricing-panel {
+    width: 380px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.ledger-value {
+    font-weight: 500;
+    color: var(--text-dark, #1f2937);
+}
+
+.discount-applied-row {
+    color: var(--badge-red, #ef4444);
+}
+
+.discount-applied-row .ledger-value {
+    color: var(--badge-red, #ef4444);
+    font-weight: 600;
+}
+
+.master-total-divider-line {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    color: var(--text-dark, #1f2937);
+}
+
+.ledger-total-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ledger-total-value-metric {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-dark, #1f2937);
+}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order #{{ order.order_number }}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/order_detail.css' %}">
+
+<div class="pdp-breadcrumb" style="max-width: 1280px; margin: 0 auto; padding-left: 24px;">
+    <ul class="breadcrumb-list">
+        <li><a href="#">My Orders</a></li>
+        <span class="separator">/</span>
+        <li class="active">Order #{{ order.order_number }}</li>
+    </ul>
+</div>
+
+<div class="order-detail-container">
+    
+    <header class="order-detail-header-block">
+        <div class="header-left-meta">
+            <h1 class="pdp-product-title" style="font-size: 26px; margin: 0 0 6px 0;">Order #{{ order.order_number }}</h1>
+            <p style="margin: 0; font-size: 14px; color: #6b7280;">Placed on {{ order.created_at|date:"F d, Y \a\t g:i A" }}</p>
+        </div>
+        <div class="header-status-pill-badges">
+            <span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span>
+            <span class="payment-badge status-{{ order.payment_status|lower }}">{{ order.payment_status }}</span>
+        </div>
+    </header>
+
+    <section class="order-meta-split-grid">
+        <div class="meta-card-block">
+            <h2 class="pdp-sub-heading" style="margin-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">Shipping Destination</h2>
+            <div class="meta-card-content">
+                <p class="recipient-name-highlight">{{ order.full_name }}</p>
+                <p>{{ order.address }}</p>
+                <p>{{ order.city }}, {{ order.state }} {{ order.postal_code }}</p>
+                <p>{{ order.country }}</p>
+                <div class="contact-details-row" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 4px;">
+                    <p><strong>Email:</strong> {{ order.email }}</p>
+                    <p><strong>Phone:</strong> {{ order.phone }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="meta-card-block">
+            <h2 class="pdp-sub-heading" style="margin-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">Payment Summary</h2>
+            <div class="meta-card-content">
+                <p><strong>Payment Method:</strong> Credit Card / Bank Wire</p>
+                <p><strong>Reference Token:</strong> txn_{{ order.order_number }}</p>
+                <p style="margin-top: 16px; font-size: 14px; color: #4b5563;">
+                    Fulfillment documents and itemized invoice details have been delivered electronically to your configured corporate endpoint profile.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-items-listing-section">
+        <h2 class="pdp-sub-heading" style="margin-bottom: 20px;">Procured Line Items</h2>
+        <div class="items-list-feed-column">
+            {% for item in order.items.all %}
+                <div class="item-line-row-card">
+                    <div class="item-thumbnail-wrapper-box">
+                        {% if item.product %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product_name }}">
+                        {% else %}
+                            <div style="background-color: #cbd5e1; width: 100%; height: 100%; border-radius: 4px;"></div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="item-info-central-axis">
+                        <h3 class="item-row-title-header">
+                            {% if item.product %}
+                                <a href="{% url 'product_detail' item.product.id %}">{{ item.product_name }}</a>
+                            {% else %}
+                                {{ item.product_name }}
+                            {% endif %}
+                        </h3>
+                        <p class="item-unit-pricing-tag">Unit Price: <span>${{ item.product_price }}</span></p>
+                    </div>
+
+                    <div class="item-qty-distribution-cell">
+                        <p class="qty-display-badge">Qty: <span>{{ item.quantity }}</span></p>
+                    </div>
+
+                    <div class="item-line-subtotal-cell">
+                        <span class="line-calculated-subtotal">${{ item.subtotal }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="order-financials-ledger-section">
+        <div class="ledger-summary-pricing-panel">
+            <div class="ledger-row">
+                <span class="ledger-label">Subtotal</span>
+                <span class="ledger-value">${{ order.subtotal }}</span>
+            </div>
+            <div class="ledger-row">
+                <span class="ledger-label">Shipping Handling</span>
+                <span class="ledger-value">${{ order.shipping_cost }}</span>
+            </div>
+            <div class="ledger-row">
+                <span class="ledger-label">Estimated Corporate Tax</span>
+                <span class="ledger-value">${{ order.tax }}</span>
+            </div>
+            {% if order.discount and order.discount > 0 %}
+                <div class="ledger-row discount-applied-row">
+                    <span class="ledger-label">Contractual Rebate/Discount</span>
+                    <span class="ledger-value">-${{ order.discount }}</span>
+                </div>
+            {% endif %}
+            <div class="ledger-row master-total-divider-line">
+                <span class="ledger-total-title">Grand Total</span>
+                <span class="ledger-total-value-metric">${{ order.total }}</span>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Featured Products{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/products/product_list.css" %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="product-listing-wrapper">
+    
+    <aside class="filter-sidebar">
+        <form id="filter-form" method="GET">
+
+            <h3 class="pdp-sub-heading">Category</h3>
+            <div class="filter-group">
+                {% for category in categories %}
+                    <label class="filter-label">
+                        <input type="checkbox" name="category" value="{{ category.id }}" class="filter-checkbox"
+                               {% if category.id|stringformat:"s" in selected_categories %}checked{% endif %}>
+                        {{ category.name }}
+                    </label>
+                {% endfor %}
+            </div>
+            
+            <h3 class="pdp-sub-heading">Brand</h3>
+            <div class="filter-group">
+                {% for brand in brands %}
+                    <label class="filter-label">
+                        <input type="checkbox" name="brand" value="{{ brand.id }}" class="filter-checkbox"
+                               {% if brand.id|stringformat:"s" in selected_brands %}checked{% endif %}>
+                        {{ brand.name }}
+                    </label>
+                {% endfor %}
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 class="pdp-sub-heading">Price Range</h3>
+            <div class="price-range-inputs">
+                <input type="number" name="min" value="{{request.GET.min}}" placeholder="Min $" class="price-input">
+                <input type="number" name="max" value="{{request.GET.max}}" placeholder="Max $" class="price-input">
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 class="pdp-sub-heading">Customer Reviews</h3>
+            <div class="filter-group review-group">
+                {% for i in "54321" %}
+                    <label class="filter-label rating-label">
+                        <input type="radio" name="rating" value="{{ i }}" class="filter-radio">
+                        <span class="stars-gold">
+                            {% if i == "5" %}★★★★★{% elif i == "4" %}★★★★☆{% elif i == "3" %}★★★☆☆{% elif i == "2" %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}
+                        </span>
+                        <span class="review-up-text">& Up</span>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="apply-filters-btn add-to-cart-btn">
+                Apply Filters
+            </button>
+        </form>
+    </aside>
+
+    <main class="content-feed">
+        
+        <div class="controls-sorting-row">
+            <h1 class="pdp-product-title">{{ category.name }}</h1>
+            
+            <div class="sort-wrapper">
+                <span class="sort-label">Sort By:</span>
+                <select id="sort-select" name="sort" class="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="popular">Popular</option>
+                    <option value="best_selling">Best Selling</option>
+                    <option value="newest">Newest</option>
+                    <option value="price_low">Price Low To High</option>
+                    <option value="price_high">Price High To Low</option>
+                    <option value="highest_rated">Highest Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="product-listing-container" class="product-listing-container">
+            
+            {% for product in products %}
+                <article class="product-row-card">
+                    
+                    <div class="product-image-wrapper">
+                        <div class="discount-badge-overlay">-20%</div>
+                        
+                        <a href="{% url 'product_detail' product.id %}" class="product-image-link">
+                            {% if product.featured_image %}
+                                <img src="{{ product.featured_image.url }}" alt="{{ product.name }}" class="product-img">
+                            {% else %}
+                                <div class="product-img-placeholder"></div>
+                            {% endif %}
+                        </a>
+                    </div>
+
+                    <div class="product-info-middle">
+                        <span class="product-brand-name">{{ product.brand.name }}</span>
+                        <h2 class="product-title-name">
+                            <a href="{% url 'product_detail' product.id %}" class="product-title-link">{{ product.name }}</a>
+                        </h2>
+                        
+                        <div class="product-rating-row">
+                            <span class="stars-gold">★★★★☆</span>
+                            <span class="reviews-count">(120 Reviews)</span>
+                        </div>
+                    </div>
+
+                    <div class="product-actions-right">
+                        <div class="price-block-row">
+                            <span class="current-price">${{ product.price }}</span>
+                            <span class="old-price">$150.00</span>
+                        </div>
+
+                        <button class="add-to-cart-btn action-cart-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                            Add To Cart
+                        </button>
+                        
+                        <button class="wishlist-toggle-btn">
+                            Add to Wishlist
+                        </button>
+                    </div>
+
+                </article>
+            {% empty %}
+                <div class="no-products-message">
+                    No products found matching those filter selections.
+                </div>
+            {% endfor %}
+
+            <div class="pagination-container">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}" class="pagination-link">Previous</a>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <span class="pagination-active">{{ num }}</span>
+                    {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                        <a href="?page={{ num }}" class="pagination-link">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="pagination-link">Next</a>
+                {% endif %}
+            </div>
+            
+        </div>
+    </main>
+</div>
+{% endblock %}

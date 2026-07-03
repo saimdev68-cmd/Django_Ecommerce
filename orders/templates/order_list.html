@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+
+<div class="orders-dashboard-container">
+    
+    <div class="orders-dashboard-header">
+        <h1 class="orders-main-title">Order History</h1>
+        <p class="orders-subtitle">Manage, track, and review your enterprise account procurement logs.</p>
+    </div>
+
+    <div class="orders-table-wrapper">
+        <table class="orders-data-table">
+            <thead>
+                <tr>
+                    <th>Order Reference</th>
+                    <th>Date Placed</th>
+                    <th>Fulfillment Status</th>
+                    <th>Payment State</th>
+                    <th>Total Value</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td class="order-id-cell">
+                            <span class="order-hash">#</span>{{ order.order_number }}
+                        </td>
+                        
+                        <td class="order-date-cell">
+                            {{ order.created_at|date:"M d, Y" }}
+                        </td>
+                        
+                        <td>
+                            <span class="status-badge status-{{ order.status|lower }}">
+                                {{ order.status }}
+                            </span>
+                        </td>
+                        
+                        <td>
+                            <span class="payment-badge status-{{ order.payment_status|lower }}">
+                                {{ order.payment_status }}
+                            </span>
+                        </td>
+                        
+                        <td class="order-total-cell">
+                            ${{ order.total }}
+                        </td>
+                        
+                        <td style="text-align: right;">
+                            <a href="{% url 'order_detail' order.order_number %}" class="view-order-action-btn">
+                                Details
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="orders-empty-state">
+                            <div class="empty-icon-box">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                            </div>
+                            <h3>No active account procurement files found</h3>
+                            <p>You have not placed any orders yet on this enterprise hub.</p>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

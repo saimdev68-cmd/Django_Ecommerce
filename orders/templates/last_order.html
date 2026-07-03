@@ -1,0 +1,19 @@
+<h1>🎉 Thank You For Your Order!</h1>
+
+<p>
+    Your order
+    <strong>#{{ order.order_number }}</strong>
+    has been placed successfully.
+</p>
+
+<p>
+    Total: ${{ order.total }}
+</p>
+
+<a href="{% url 'order_detail' order.order_number %}">
+    View Order Details
+</a>
+
+<a href="{% url 'home' %}">
+    Continue Shopping
+</a>

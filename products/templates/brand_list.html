@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}|Brand{% endblock %}
+
+{% block content %}
+<div class="categories-section-container">
+    <div class="categories-header">
+        <h2 class="categories-main-title">Browse by Brand</h2>
+        <p class="categories-subtitle">Find premium electronics, components, and devices by department.</p>
+    </div>
+
+    <div class="categories-layout-grid">
+        {% for brand in brands %}
+            <a href="{% url 'brand-products' brand.slug %}" class="category-display-card">
+                
+                {% if brand.logo %}
+                    <img src="{{ brand.logo.url }}" alt="{{ brand.name }} Icon" class="category-vector-icon">
+                {% else %}
+                    <div class="category-icon-fallback">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.008 1.24l.885 1.77a2.25 2.25 0 0 0 2.007 1.24h1.98a2.25 2.25 0 0 0 2.007-1.24l.885-1.77a2.25 2.25 0 0 1 2.007-1.24h3.86m-18 0h18a2.25 2.25 0 0 1 2.25 2.25v4.25a2.25 2.25 0 0 1-2.25 2.25H2.25A2.25 2.25 0 0 1 0 19.75v-4.25a2.25 2.25 0 0 1 2.25-2.25Zm0-4.5h18A2.25 2.25 0 0 0 22.5 9v-1.5A2.25 2.25 0 0 0 20.25 5.25h-3.86a2.25 2.25 0 0 1-2.008-1.24l-.885-1.77A2.25 2.25 0 0 0 11.49 1.05H9.51a2.25 2.25 0 0 0-2.007 1.24l-.885 1.77a2.25 2.25 0 0 1-2.007 1.24H1.05A2.25 2.25 0 0 0 1.05 7.5V9a2.25 2.25 0 0 0 2.25 2.25Z" />
+                        </svg>
+                    </div>
+                {% endif %}
+
+                <h4 class="category-title-text">{{ brand.name }}</h4>
+            </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

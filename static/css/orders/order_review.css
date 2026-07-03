@@ -1,0 +1,406 @@
+/* --- Fluid Checkout Layout & Step Wizard Styles --- */
+
+.checkout-page-wrapper {
+    font-family: var(--font-stack, 'Inter', sans-serif);
+    padding: 40px 0 80px 0;
+    color: var(--text-dark);
+}
+
+/* Header & Top Progression Wizard Row */
+.checkout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+}
+
+/* Premium Icon-Based Stepper Wizard */
+.checkout-steps-wizard {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-icon-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.step-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+/* Wizard Active & Completed Tracking States */
+.step-item.active .step-icon-circle {
+    border-color: var(--primary-blue);
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+.step-item.active .step-label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.step-item.completed .step-icon-circle {
+    border-color: var(--bg-dark-navy);
+    background-color: var(--bg-dark-navy);
+    color: #ffffff;
+}
+.step-item.completed .step-label {
+    color: var(--bg-dark-navy);
+    font-weight: 600;
+}
+
+/* 60px/Fluid Connecting Lines */
+.step-connector {
+    flex: 1;
+    min-width: 60px; /* Forces proper minimum separation */
+    height: 2px;
+    background-color: #e2e8f0;
+    margin: 0 12px;
+}
+.step-connector.completed {
+    background-color: var(--bg-dark-navy);
+}
+
+/* --- Split Layout Grid Architecture --- */
+.checkout-layout-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+}
+
+.checkout-main-form-area {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* --- Review Summary Panel Cards --- */
+.review-summary-card,
+.review-products-section {
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.card-header-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+}
+
+.review-section-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--bg-dark-navy);
+    margin: 0;
+}
+
+.edit-step-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.edit-step-link:hover {
+    color: var(--primary-blue-hover);
+}
+
+/* Delivery Information Grid */
+.customer-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.info-block.full-row {
+    grid-column: span 2;
+}
+
+.info-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.02em;
+}
+
+.info-value {
+    font-size: 14px;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+.info-value.text-highlight {
+    font-weight: 600;
+}
+
+.instructions-box {
+    background-color: #f9fafb;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 3px solid #d1d5db;
+    margin-top: 4px;
+}
+.notes-text {
+    font-style: italic;
+    color: #4b5563;
+    margin: 4px 0 0 0;
+}
+
+/* --- Review Items Stack Row List --- */
+.review-products-section .review-section-heading {
+    margin-bottom: 24px;
+}
+
+.review-items-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-product-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+.review-product-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.product-preview-frame {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.product-preview-frame img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+.product-metadata-details {
+    flex: 1;
+}
+
+.product-brand-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.product-title-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 2px 0 6px 0;
+}
+
+.product-pricing-breakdown {
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.divider-dot {
+    color: #cbd5e1;
+}
+
+.product-row-subtotal-payout {
+    text-align: right;
+}
+.product-row-subtotal-payout .subtotal-label {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    display: block;
+}
+.product-row-subtotal-payout .subtotal-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* --- Right Side Ledger Sidebar Panel --- */
+.checkout-summary-sidebar {
+    width: 340px;
+    position: sticky;
+    top: 24px;
+    flex-shrink: 0;
+}
+
+.summary-sticky-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.summary-card-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+}
+
+.summary-ledger-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ledger-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+.ledger-row .label {
+    color: #6b7280;
+}
+.ledger-row .value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.ledger-row .value.success-text {
+    color: #16a34a;
+}
+
+.summary-divider-line {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 20px 0;
+}
+
+.summary-total-payout-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+}
+.summary-total-payout-row .total-label {
+    font-size: 15px;
+    font-weight: 600;
+}
+.summary-total-payout-row .total-value-amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+}
+
+.primary-checkout-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+.primary-checkout-cta-btn:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+/* --- Responsive Layout Breakpoints --- */
+@media (max-width: 1150px) {
+    .checkout-layout-grid {
+        flex-direction: column;
+    }
+    .checkout-summary-sidebar {
+        width: 100%;
+        position: static;
+    }
+}
+
+@media (max-width: 850px) {
+    .checkout-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .step-label {
+        display: none;
+    }
+    .step-connector {
+        flex: 1;
+        width: auto;
+        margin: 0 6px;
+    }
+    .review-summary-card,
+    .review-products-section {
+        padding: 24px 16px;
+    }
+    .customer-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .info-block.full-row {
+        grid-column: span 1;
+    }
+    .review-product-row {
+        position: relative;
+        align-items: flex-start;
+    }
+    .product-row-subtotal-payout {
+        position: absolute;
+        bottom: 16px;
+        right: 0;
+    }
+}

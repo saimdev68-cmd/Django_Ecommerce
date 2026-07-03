@@ -1,0 +1,779 @@
+/* --- CSS Reset & Global Styling Variables --- */
+:root {
+    --bg-dark-navy: #0b1a29;
+    --text-light: #ffffff;
+    --text-muted: #d1d5db;
+    --border-color: #e5e7eb;
+    --primary-blue: #2563eb;
+    --primary-blue-hover: #1d4ed8;
+    --badge-red: #ef4444;
+    --text-dark: #1f2937;
+    --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.site-header {
+    font-family: var(--font-stack);
+    background-color: #ffffff;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- 1. Top Bar Layout --- */
+.top-bar {
+    background-color: var(--bg-dark-navy);
+    color: var(--text-light);
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.top-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar-left, .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-bar-right a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.top-bar-right a:hover {
+    color: var(--text-light);
+}
+
+.top-bar-right .separator {
+    color: #374151;
+}
+
+/* --- 2. Main Header Layout --- */
+.main-header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Logo Fixes */
+.logo img {
+    height: 40px; /* Scaled cleanly based on image aspect ratio */
+    width: auto;
+    display: block;
+}
+
+/* Search Box Container */
+.search-form {
+    display: flex;
+    flex: 1;
+    max-width: 650px;
+    position: relative;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 12px 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px 0 0 6px;
+    font-size: 14px;
+    outline: none;
+    color: var(--text-dark);
+    transition: border-color 0.2s ease;
+}
+
+.search-form input:focus {
+    border-color: var(--primary-blue);
+}
+
+.search-form button {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 0 24px;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.search-form button:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+/* Header Utilities & Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.action-btn {
+    color: var(--text-dark);
+    text-decoration: none;
+    position: relative;
+    display: block;
+}
+
+.icon-badge-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    background-color: var(--badge-red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Dropdown Architectures (CSS Only Hover Mechanics) --- */
+.dropdown-wrapper {
+    position: relative;
+}
+
+.account-trigger {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.chevron {
+    transition: transform 0.2s ease;
+}
+
+.dropdown-wrapper:hover .chevron {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -15px; /* Adjusts upward to span over any open gap */
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: transparent;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    margin-top: -4px;
+    left: 0;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-top: 12px solid transparent;
+    background-clip: padding-box;
+    border-radius: 6px;
+    padding: 8px 0;
+    min-width: 180px;
+    list-style: none;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    display: none;
+    /* From the previous hover fix choice */
+    padding-top: 4px; 
+    /* --- SCROLL EFFECT ADDITIONS --- */
+    max-height: 320px;     /* Caps the height so it doesn't run off the screen */
+    overflow-y: auto;      /* Automatically shows a scrollbar when content overflows */
+}
+
+/* Optional: Make the scrollbar look clean and modern matching the premium layout */
+.dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* Subtle grey thumb */
+    border-radius: 3px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
+
+.dropdown-menu.dropdown-right {
+    left: auto;
+    right: 0;
+}
+
+.dropdown-wrapper:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 16px;
+    color: var(--text-dark);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f3f4f6;
+    color: var(--primary-blue);
+}
+
+.dropdown-menu .divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 6px 0;
+}
+
+/* --- 3. Lower Menu Navigation --- */
+.nav-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 36px;
+}
+
+.nav-links > li > a, .nav-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 0;
+    color: #4b5563;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.nav-links > li > a:hover, .nav-dropdown-trigger:hover {
+    color: var(--primary-blue);
+}
+
+/* Container reset */
+.logout-wrapper {
+    width: 100%;
+    display: block;
+}
+
+.logout-wrapper form {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Forcing the button to look exactly like an <a> tag link */
+.logout-btn {
+    display: block;
+    width: 100%;
+    text-align: left; /* Aligns text cleanly to the left matching other links */
+    padding: 10px 16px;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-family: var(--font-stack);
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover effect match */
+.logout-btn:hover {
+    background-color: #f3f4f6;
+    color: var(--badge-red); /* Changes to red on hover as a nice UX pattern for destructive actions */
+}
+
+
+/* --- Modern SaaS Floating Toasts --- */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 420px;
+    width: calc(100% - 48px);
+}
+
+.toast-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: 8px;
+    font-family: var(--font-stack, sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    border: 1px solid transparent;
+    animation: slideInToast 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: opacity 0.4s ease, transform 0.4s ease, margin 0.4s ease, padding 0.4s ease, height 0.4s ease;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1f2937;
+}
+
+/* Color Coding Themes */
+.toast-success {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+}
+.toast-success .toast-icon { color: #10b981; }
+
+.toast-error {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+}
+.toast-error .toast-icon { color: #ef4444; }
+
+.toast-warning {
+    background-color: #fffbec;
+    border-color: #fde68a;
+}
+.toast-warning .toast-icon { color: #f59e0b; }
+
+.toast-info, .toast-debug {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+}
+.toast-info .toast-icon, .toast-debug .toast-icon { color: #2563eb; }
+
+/* Interactive Close Button */
+.toast-close-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin-left: 16px;
+}
+
+.toast-close-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #4b5563;
+}
+
+
+
+/* Animations & Fade-outs */
+@keyframes slideInToast {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast-fade-out {
+    opacity: 0 !important;
+    transform: scale(0.95) translateY(-10px) !important;
+}
+
+/* --- Universal Media Queries --- */
+
+/* Hide Mobile Elements by default on Desktop views */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* Tablet and Large Mobile Layout Optimization (< 992px) */
+@media (max-width: 992px) {
+    .main-header-inner {
+        flex-wrap: wrap; /* Allows search form to move below logo cleanly */
+        gap: 16px;
+    }
+
+    .search-form {
+        order: 3; /* Forces search bar to drop to its own full-width row line */
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .top-bar {
+        font-size: 11px; /* Prevents text crowding on small screens */
+    }
+}
+
+/* Smart Phone Drawer Optimization (< 768px) */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: block; /* Hamburger becomes functional now */
+    }
+
+    /* Transform lower bar into a full-height collapsible drawer */
+    .nav-bar {
+        position: fixed;
+        top: 0;
+        left: -100%; /* Hidden completely off-screen left */
+        width: 280px;
+        height: 100vh;
+        background-color: #ffffff;
+        z-index: 999;
+        box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        padding-top: 60px;
+        overflow-y: auto;
+    }
+
+    /* Active state injected by JavaScript */
+    .nav-bar.active {
+        left: 0;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        width: 100%;
+    }
+
+    .nav-links > li, .nav-links .dropdown-wrapper {
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-links > li > a, .nav-dropdown-trigger {
+        padding: 16px 24px;
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: space-between;
+    }
+
+    /* Adjust desktop style hover menus to drop standard flat relative flow on mobile */
+    .nav-links .dropdown-menu {
+        position: relative;
+        top: 0;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        background-color: #f9fafb;
+        margin-top: 0;
+        border-radius: 0;
+        padding-left: 16px;
+    }
+
+    /* Hide text labels inside Account area to gain viewport space */
+    .account-text {
+        display: none;
+    }
+    
+    .account-trigger {
+        gap: 0;
+    }
+    
+    .top-bar-left span {
+        font-size: 11px;
+    }
+}
+
+
+/* --- Free Shipping & Benefits Row Style Layout --- */
+.benefits-bar-section {
+    padding: 32px 0;
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color); /* */
+    border-bottom: 1px solid var(--border-color); /* */
+    font-family: var(--font-stack, sans-serif); /* */
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 50px;
+}
+
+.benefit-icon-wrapper {
+    color: var(--primary-blue); /* */
+    background-color: #eff6ff; /* Soft dynamic blue background block tint */
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.benefit-text h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark); /* */
+    margin: 0 0 2px 0;
+}
+
+.benefit-text p {
+    font-size: 13px;
+    color: #6b7280; /* */
+    margin: 0;
+}
+
+/* --- Enterprise Footer and Subscription System Layout --- */
+.main-footer {
+    background-color: #f8fafc; /* Premium off-white/light-grey scale backing */
+    padding: 60px 0 30px 0;
+    font-family: var(--font-stack, sans-serif); /* */
+    border-top: 1px solid var(--border-color); /* */
+}
+
+/* Newsletter Block Card Design Container */
+.newsletter-banner-row {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color); /* */
+    border-radius: 12px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 50px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.newsletter-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark); /* */
+    margin: 0 0 6px 0;
+}
+
+.newsletter-info p {
+    font-size: 14px;
+    color: #6b7280; /* */
+    margin: 0;
+    max-width: 550px;
+}
+
+.newsletter-form-holder {
+    flex: 1;
+    /* Optional: Sets a reasonable maximum width so the input 
+       doesn't look comically long on ultra-wide monitors */
+    max-width: 550px; 
+}
+
+.newsletter-inline-form {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+}
+
+.newsletter-input {
+    flex: 1;
+    background-color: #f1f5f9;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text-dark); /* */
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.newsletter-input:focus {
+    background-color: #ffffff;
+    border-color: var(--primary-blue); /* */
+}
+
+.newsletter-submit-btn {
+    background-color: var(--primary-blue); /* */
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.newsletter-submit-btn:hover {
+    background-color: var(--primary-blue-hover); /* */
+}
+
+/* Core Navigation Grid */
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-color); /* */
+}
+
+.footer-brand-column .footer-logo-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-dark); /* */
+    margin: 0 0 16px 0;
+}
+
+.footer-brand-column .footer-logo-title span {
+    color: var(--primary-blue); /* */
+}
+
+.brand-description-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #6b7280; /* */
+    margin: 0;
+}
+
+.footer-nav-column h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark); /* */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 18px 0;
+}
+
+.footer-nav-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav-column ul li a {
+    font-size: 14px;
+    color: #6b7280; /* */
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-nav-column ul li a:hover {
+    color: var(--primary-blue); /* */
+}
+
+/* Contact Info Layout details */
+.contact-info-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #6b7280; /* */
+}
+
+.contact-info-list li svg {
+    color: var(--primary-blue); /* */
+    flex-shrink: 0;
+}
+
+/* Copyright Row Layer Section Details */
+.footer-bottom-copyright {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+}
+
+.footer-bottom-copyright p {
+    font-size: 13px;
+    color: #9ca3af; /* */
+    margin: 0;
+}
+
+.payment-badges-row {
+    display: flex;
+    gap: 8px;
+}
+
+.payment-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280; /* */
+    background-color: #ffffff;
+    border: 1px solid var(--border-color); /* */
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+/* --- Responsive Media Viewport Interventions --- */
+@media (max-width: 1024px) {
+    .newsletter-banner-row { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
+    .newsletter-form-holder { width: 100%; }
+    .footer-links-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+}
+
+@media (max-width: 768px) {
+    .benefits-grid { grid-template-columns: 1fr; gap: 20px; }
+    .footer-links-grid { grid-template-columns: 1fr; gap: 24px; }
+    .footer-bottom-copyright { flex-direction: column; align-items: flex-start; gap: 16px; }
+}

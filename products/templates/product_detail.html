@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="header-container">
+    <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="separator">/</li>
+            <li><a href="#">{{ product.category.name }}</a></li>
+            <li class="separator">/</li>
+            <li class="active" aria-current="page">{{ product.brand.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="pdp-main-grid">
+        
+        <div class="pdp-media-gallery-column">
+            <div class="pdp-hero-view-frame" style="background-color: {{ product.background_color|default:'#f8fafc' }};">
+                <img id="masterFocusViewFrame" src="{{ product.image.url }}" alt="{{ product.name }}">
+            </div>
+            
+            <div class="pdp-thumbnails-carousel-deck">
+                <div class="thumb-preview-card active" onclick="swapMasterDisplayFocus(this, '{{ product.image.url }}')">
+                    <img src="{{ product.image.url }}" alt="Primary view">
+                </div>
+                {% for picture in product.pictures.all %}
+                <div class="thumb-preview-card" onclick="swapMasterDisplayFocus(this, '{{ picture.image.url }}')">
+                    <img src="{{ picture.image.url }}" alt="Additional view allocation">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="pdp-commercial-details-column">
+            <header class="pdp-product-header">
+                <span class="pdp-brand-badge-tag">{{ product.brand.name }}</span>
+                <h1 class="pdp-product-title">{{ product.name }}</h1>
+                
+                <div class="pdp-inventory-status-bar">
+                    {% if product.stock > 0 %}
+                        <span class="status-indicator in-stock">
+                            <span class="pulse-dot"></span> In Stock ({{ product.stock }} available)
+                        </span>
+                    {% else %}
+                        <span class="status-indicator out-of-stock">Out of Stock</span>
+                    {% endif %}
+                </div>
+            </header>
+
+            <div class="pdp-pricing-ledger-tier">
+                <span class="pdp-live-price">${{ product.price }}</span>
+                {% if product.old_price %}
+                    <span class="pdp-strike-price">${{ product.old_price }}</span>
+                {% endif %}
+            </div>
+
+            <div class="pdp-short-abstract-description">
+                <p>{{ product.description }}</p>
+            </div>
+
+            {% if product.features.all %}
+            <section class="pdp-specifications-section">
+                <h3 class="pdp-sub-heading">Specifications</h3>
+                <div class="spec-matrix-table">
+                    {% for feature in product.features.all %}
+                    <div class="spec-matrix-row">
+                        <span class="spec-property-key">{{ feature.heading }}</span>
+                        <span class="spec-property-value">{{ feature.description }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            {% if product.descriptions.all %}
+            <section class="pdp-long-details-section">
+                <h3 class="pdp-sub-heading">About this item</h3>
+                <ul class="pdp-bulleted-paragraphs-list">
+                    {% for description in product.descriptions.all %}
+                    <li>{{ description.content }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<script>
+function swapMasterDisplayFocus(thumbnailElement, targetImageUrl) {
+    // 1. Swap target frame image source path
+    document.getElementById('masterFocusViewFrame').src = targetImageUrl;
+    
+    // 2. Remove active class status properties loop from siblings
+    const cards = document.querySelectorAll('.thumb-preview-card');
+    cards.forEach(card => card.classList.remove('active'));
+    
+    // 3. Bind active status class layer parameter to focused element instance
+    thumbnailElement.classList.add('active');
+}
+</script>
+{% endblock %}
